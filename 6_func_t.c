@@ -7,18 +7,13 @@ int func(int *arr, int *input_arr, int len, int size, int min)
 	for (i = 0; i < len; i++)
 	{
 		index = input_arr[i] - min;
-		arr[index] = 1;	
-	}
-		
-	for (i = 0; i < size; i++)
-	{
-		if (arr[i] == 1) 
+		if (arr[index] == 0)
 		{
+			arr[index] = 1;
 			sum_dif = sum_dif + i + min;
 			count_dif++;	
 		}
-	}
-	
+	}	
 	average = (double)sum_dif/count_dif;
 	for (i = 0; i < len; i++)
 	{
