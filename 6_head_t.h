@@ -5,7 +5,7 @@
 #include <stdlib.h> 
 #include <math.h> 
 
-int func(int *arr, int *input_arr, int len, int size, int min);
+int func(int *input_arr, int len);
 
 #define ep 1e-9
 

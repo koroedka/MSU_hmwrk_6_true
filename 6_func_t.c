@@ -1,9 +1,22 @@
 #include "6_head_t.h"
 
-int func(int *arr, int *input_arr, int len, int size, int min)
+int func(int *input_arr, int len)
 {
-	int i, j = 0, sum_dif = 0, count_dif = 0, index = 0; 
+	int i, j = 0, sum_dif = 0, count_dif = 0, index = 0, min, max, size; 
+	int *arr;
 	double average;
+
+	min = input_arr[0];
+	max = input_arr[0];
+	for (i = 0; i < len; i++)
+	{
+		if (input_arr[i] < min) min = input_arr[i];
+		if (input_arr[i] > max) max = input_arr[i];
+	}
+	
+	size = (int)(max - min + 1);	
+	arr = (int *)calloc(size, sizeof(int));	
+
 	for (i = 0; i < len; i++)
 	{
 		index = input_arr[i] - min;
@@ -23,5 +36,6 @@ int func(int *arr, int *input_arr, int len, int size, int min)
 			j++;
 		}
 	}
+	free (arr);
 	return j;
 }

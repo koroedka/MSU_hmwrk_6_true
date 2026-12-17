@@ -2,8 +2,8 @@
 
 int main(void)
 {
-	int i, j = 0, len = 0, capacity = 2, current, max, min, size;
-	int *arr, *input_arr; 
+	int i, j = 0, len = 0, capacity = 2, current;
+	int *input_arr; 
 	FILE *f;
 	input_arr = (int *)malloc(capacity * sizeof(int));
 	
@@ -32,24 +32,10 @@ int main(void)
 		printf("Empty array\n");
 		free(input_arr);
 		return 0;
-	}
+	}	
 
-	min = input_arr[0];
-	max = input_arr[0];
-	for (i = 0; i < len; i++)
-	{
-		if (input_arr[i] < min) min = input_arr[i];
-		if (input_arr[i] > max) max = input_arr[i];
-	}
-	
-	size = (int)(max - min + 1);	
-	arr = (int *)calloc(size, sizeof(int));		
-
-	j = func(arr, input_arr, len, size, min);
-	//   все что было написано здесь после я закинул в func
+	j = func(input_arr, len);
 	printf("New massive len - %d\n", j);
-	
-	free(arr);
 	free(input_arr);
 	return 0;	
 }                     
